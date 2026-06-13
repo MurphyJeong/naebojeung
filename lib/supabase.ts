@@ -9,12 +9,15 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 // match_logs 테이블에 검색 로그 저장
 export async function saveMatchLog(input: UserInput, matchedCount: number) {
   const { error } = await supabase.from('match_logs').insert({
-    business_type: input.businessType,
-    region: input.region,
-    revenue: input.revenue,
+    business_type:    input.businessType,
+    business_entity:  input.businessEntity,
+    region:           input.region,
+    annual_revenue:   input.annualRevenue,
     years_in_business: input.yearsInBusiness,
-    credit_grade: input.creditGrade,
-    matched_count: matchedCount,
+    credit_score:     input.creditScore,
+    has_delinquency:  input.hasDelinquency,
+    online_sales:     input.onlineSales,
+    matched_count:    matchedCount,
   });
 
   if (error) {
